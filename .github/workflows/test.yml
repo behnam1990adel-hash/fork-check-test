@@ -1,0 +1,11 @@
+name: fork-check-test
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  run-tests:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "THIS JOB RAN — meaning the fork-check condition did NOT block it"
